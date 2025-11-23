@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism Resources for K-12 Educators</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #f8fafc;
+        }
+        
+        nav {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+            padding: 0.5rem;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: #6366f1;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin: 2rem 0 1rem;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #6366f1;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .resource-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+        }
+        
+        .resource-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: #6366f1;
+            margin: 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+        
+        .badge.local {
+            background: #10b981;
+        }
+        
+        .badge.online {
+            background: #8b5cf6;
+        }
+        
+        .resource-card p {
+            color: #64748b;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+        
+        .resource-card ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .resource-card li {
+            margin: 0.5rem 0;
+            color: #64748b;
+        }
+        
+        .contact-info {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .contact-item a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 5px solid #f59e0b;
+        }
+        
+        .info-box h3 {
+            margin-top: 0;
+            color: #92400e;
+        }
+        
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #4f46e5;
+        }
+        
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span>🎓</span>
+                <span>Autism Resources for Educators</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                <li><a href="#" onclick="showPage('academic'); return false;">Academic</a></li>
+                <li><a href="#" onclick="showPage('transition'); return false;">Transition</a></li>
+                <li><a href="#" onclick="showPage('trauma'); return false;">Trauma</a></li>
+                <li><a href="#" onclick="showPage('local'); return false;">Local</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Supporting Autistic K-12 Learners</h1>
+        <p>Comprehensive resources for educators in Concord, CA and beyond</p>
+    </div>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <section id="home" class="page-section active">
+            <h2><span>🏠</span> Welcome Educators</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">This resource guide provides evidence-based strategies, local Concord/Contra Costa County resources, and national tools to support autistic students across K-12 settings.</p>
+            
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon">📚</div>
+                        <h4>Academic Supports</h4>
+                    </div>
+                    <p>Classroom strategies, accommodations, and teaching methods for academic success.</p>
+                    <button onclick="showPage('academic')">Explore Resources</button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon">🎓</div>
+                        <h4>Transition Supports</h4>
+                    </div>
+                    <p>Resources for transitions between grades, schools, and into post-secondary life.</p>
+                    <button onclick="showPage('transition')">Explore Resources</button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon">💚</div>
+                        <h4>Trauma-Informed Practices</h4>
+                    </div>
+                    <p>Understanding trauma and supporting mental health for autistic students.</p>
+                    <button onclick="showPage('trauma')">Explore Resources</button>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon">📍</div>
+                        <h4>Local Concord Resources</h4>
+                    </div>
+                    <p>Concord, CA and Contra Costa County organizations and services.</p>
+                    <button onclick="showPage('local')">Explore Resources</button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 How to Use This Site</h3>
+                <p>Click on any section above or use the navigation menu to explore topics. Resources are marked with badges showing if they're local or web-based.</p>
+            </div>
+        </section>
+
+        <!-- ACADEMIC SUPPORTS PAGE -->
+        <section id="academic" class="page-section">
+            <h2><span>📚</span> Academic Supports</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Evidence-based strategies and accommodations to support autistic learners' academic success.</p>
+
+            <h3>🌐 National & Online Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">📖</div>
+                        <h4>AFIRM</h4>
+                    </div>
+                    <p>Autism Focused Intervention Resources & Modules - Free evidence-based practices for teaching autistic students.</p>
+                    <ul>
+                        <li>27 evidence-based practices with step-by-step guides</li>
+                        <li>Implementation checklists</li>
+                        <li>Video examples and case studies</li>
+                        <li>Professional development modules</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://afirm.fpg.unc.edu/" target="_blank">afirm.fpg.unc.edu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎯</div>
+                        <h4>IRIS Center - Autism Modules</h4>
+                    </div>
+                    <p>Free online training modules for educators working with autistic students.</p>
+                    <ul>
+                        <li>Accommodations for reading, writing, and math</li>
+                        <li>Classroom behavior management</li>
+                        <li>Assistive technology resources</li>
+                        <li>IEP development</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://iris.peabody.vanderbilt.edu/" target="_blank">iris.peabody.vanderbilt.edu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🔤</div>
+                        <h4>Understood.org</h4>
+                    </div>
+                    <p>Comprehensive resources for learning differences including autism-specific classroom strategies.</p>
+                    <ul>
+                        <li>Free downloadable accommodations</li>
+                        <li>IEP goal bank</li>
+                        <li>Assistive technology recommendations</li>
+                        <li>Parent-teacher communication tools</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.understood.org/" target="_blank">understood.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🧩</div>
+                        <h4>Organization for Autism Research</h4>
+                    </div>
+                    <p>Research-based resources including "Life Journey Through Autism" guidebooks.</p>
+                    <ul>
+                        <li>Free educator's guides for K-12</li>
+                        <li>Curriculum modification strategies</li>
+                        <li>Social skills instruction</li>
+                        <li>Transition planning tools</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://researchautism.org/" target="_blank">researchautism.org</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📍 Local Concord/Contra Costa Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏫</div>
+                        <h4>Contra Costa County SELPA</h4>
+                    </div>
+                    <p>Special Education Local Plan Area providing training and consultation for educators.</p>
+                    <ul>
+                        <li>Professional development workshops</li>
+                        <li>IEP and assessment support</li>
+                        <li>Autism-specific consultation</li>
+                        <li>Resource specialists</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.cocosped.org/" target="_blank">cocosped.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 942-3388</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎓</div>
+                        <h4>Mt. Diablo Unified School District</h4>
+                    </div>
+                    <p>District-level special education resources serving Concord and surrounding areas.</p>
+                    <ul>
+                        <li>Special day classes and inclusion support</li>
+                        <li>Behavior intervention specialists</li>
+                        <li>Assistive technology lending library</li>
+                        <li>Parent and educator workshops</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.mdusd.org/" target="_blank">mdusd.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 682-8000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- TRANSITION SUPPORTS PAGE -->
+        <section id="transition" class="page-section">
+            <h2><span>🎓</span> Transition Supports</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Resources for supporting autistic students through school transitions and preparation for post-secondary life, employment, and independent living.</p>
+
+            <h3>🌐 National & Online Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🚀</div>
+                        <h4>NTACT</h4>
+                    </div>
+                    <p>National Technical Assistance Center on Transition - Premier resource for secondary transition.</p>
+                    <ul>
+                        <li>Transition assessment tools and guides</li>
+                        <li>Post-secondary education planning</li>
+                        <li>Employment preparation strategies</li>
+                        <li>Independent living skills curricula</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://transitionta.org/" target="_blank">transitionta.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">💼</div>
+                        <h4>Autism Speaks Employment Tool Kit</h4>
+                    </div>
+                    <p>Comprehensive guide for preparing autistic young adults for competitive employment.</p>
+                    <ul>
+                        <li>Resume building and interview prep</li>
+                        <li>Workplace accommodations guidance</li>
+                        <li>Job coaching resources</li>
+                        <li>Disclosure decision-making tools</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.autismspeaks.org/tool-kit/employment-tool-kit" target="_blank">autismspeaks.org/employment</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏛️</div>
+                        <h4>Think College</h4>
+                    </div>
+                    <p>National initiative for inclusive higher education options for students with intellectual disabilities.</p>
+                    <ul>
+                        <li>Database of college programs nationwide</li>
+                        <li>Student and family planning guides</li>
+                        <li>Financial aid information</li>
+                        <li>College preparation resources</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://thinkcollege.net/" target="_blank">thinkcollege.net</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎯</div>
+                        <h4>Transition Coalition</h4>
+                    </div>
+                    <p>Evidence-based transition assessment and planning tools for educators.</p>
+                    <ul>
+                        <li>Age-appropriate transition assessments</li>
+                        <li>Person-centered planning resources</li>
+                        <li>IEP transition goals bank</li>
+                        <li>Self-determination curriculum</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://transitioncoalition.org/" target="_blank">transitioncoalition.org</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📍 Local Concord/Contra Costa Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏢</div>
+                        <h4>Regional Center of the East Bay</h4>
+                    </div>
+                    <p>Provides transition services for individuals with developmental disabilities in Contra Costa County.</p>
+                    <ul>
+                        <li>Transition planning and case management</li>
+                        <li>Vocational training and job placement</li>
+                        <li>Independent living skills programs</li>
+                        <li>Day programs and community integration</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.rceb.org/" target="_blank">rceb.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(510) 383-1200</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>Concord Office: 1320 Willow Pass Rd #500, Concord, CA 94520</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">💼</div>
+                        <h4>Department of Rehabilitation - Contra Costa</h4>
+                    </div>
+                    <p>State agency providing employment services for individuals with disabilities.</p>
+                    <ul>
+                        <li>Vocational assessment and counseling</li>
+                        <li>Job training and placement services</li>
+                        <li>Assistive technology for employment</li>
+                        <li>Post-secondary education support</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.dor.ca.gov/" target="_blank">dor.ca.gov</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 602-0600</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>1400 Treat Blvd #100, Walnut Creek, CA 94597</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎓</div>
+                        <h4>Diablo Valley College - DSPS</h4>
+                    </div>
+                    <p>Disabled Students Programs and Services at local community college in Pleasant Hill.</p>
+                    <ul>
+                        <li>Academic accommodations and support</li>
+                        <li>Counseling and educational planning</li>
+                        <li>Assistive technology</li>
+                        <li>High school to college transition support</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.dvc.edu/student-services/dsps/" target="_blank">dvc.edu/dsps</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 685-1230</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>⚡ Key Transition Planning Points</h3>
+                <p><strong>For Educators:</strong> Transition planning should begin no later than age 16 (earlier in California for students with significant needs). Include the student's voice in planning, focus on strengths and interests, and coordinate with families and community agencies early.</p>
+            </div>
+        </section>
+
+        <!-- TRAUMA RESOURCES PAGE -->
+        <section id="trauma" class="page-section">
+            <h2><span>💚</span> Trauma-Informed Resources</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Understanding trauma, creating safe environments, and supporting the mental health of autistic students.</p>
+
+            <h3>🌐 National & Online Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🧠</div>
+                        <h4>National Child Traumatic Stress Network</h4>
+                    </div>
+                    <p>Comprehensive trauma-informed care resources for schools and educators.</p>
+                    <ul>
+                        <li>Trauma-informed school practices</li>
+                        <li>Creating safe and supportive classrooms</li>
+                        <li>Understanding trauma's impact on learning</li>
+                        <li>Teacher self-care strategies</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.nctsn.org/" target="_blank">nctsn.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🌱</div>
+                        <h4>SAMHSA Trauma Resources</h4>
+                    </div>
+                    <p>Substance Abuse and Mental Health Services Administration trauma-informed approach resources.</p>
+                    <ul>
+                        <li>Trauma-informed care principles</li>
+                        <li>School-based interventions</li>
+                        <li>Crisis response guidelines</li>
+                        <li>Community resources toolkit</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.samhsa.gov/trauma-violence" target="_blank">samhsa.gov/trauma-violence</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎯</div>
+                        <h4>Autistic Self Advocacy Network</h4>
+                    </div>
+                    <p>Autistic-led organization providing resources on supporting autistic individuals' mental health.</p>
+                    <ul>
+                        <li>Understanding autistic trauma responses</li>
+                        <li>Communication strategies</li>
+                        <li>Sensory considerations in trauma</li>
+                        <li>Self-advocacy tools</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://autisticadvocacy.org/" target="_blank">autisticadvocacy.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge online">Online</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🛡️</div>
+                        <h4>Zones of Regulation</h4>
+                    </div>
+                    <p>Framework for teaching self-regulation and emotional control, particularly helpful for trauma-affected students.</p>
+                    <ul>
+                        <li>Visual framework for emotions</li>
+                        <li>Classroom implementation guides</li>
+                        <li>Sensory strategies</li>
+                        <li>Co-regulation techniques</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.zonesofregulation.com/" target="_blank">zonesofregulation.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📍 Local Concord/Contra Costa Resources</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏥</div>
+                        <h4>Contra Costa Behavioral Health Services</h4>
+                    </div>
+                    <p>County mental health services including child and adolescent programs.</p>
+                    <ul>
+                        <li>School-based mental health services</li>
+                        <li>Crisis intervention</li>
+                        <li>Therapy and counseling services</li>
+                        <li>Family support programs</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://cchealth.org/mentalhealth/" target="_blank">cchealth.org/mentalhealth</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>Crisis Line: (800) 833-2900</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>Main: (925) 957-5140</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">💙</div>
+                        <h4>NAMI Contra Costa</h4>
+                    </div>
+                    <p>National Alliance on Mental Illness local chapter providing education and support.</p>
+                    <ul>
+                        <li>Mental health education programs</li>
+                        <li>Support groups for families</li>
+                        <li>School presentations available</li>
+                        <li>Resource referrals</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://namicontracosta.org/" target="_blank">namicontracosta.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 289-1047</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Local</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🌟</div>
+                        <h4>Seneca Family of Agencies</h4>
+                    </div>
+                    <p>Provides mental health and supportive services to children and families in Contra Costa.</p>
+                    <ul>
+                        <li>School-based therapy services</li>
+                        <li>Trauma-informed interventions</li>
+                        <li>Family support services</li>
+                        <li>Crisis stabilization</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.senecafoa.org/" target="_blank">senecafoa.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(510) 654-4004</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>🔑 Key Trauma-Informed Principles</h3>
+                <p><strong>Remember:</strong> Safety, trustworthiness, peer support, collaboration, empowerment, and cultural sensitivity are core principles. For autistic students, also consider sensory needs, communication differences, and the importance of predictability and routine.</p>
+            </div>
+        </section>
+<!-- LOCAL RESOURCES PAGE -->
+        <section id="local" class="page-section">
+            <h2><span>📍</span> Local Concord & Contra Costa Resources</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Comprehensive list of local organizations, schools, and services specifically serving the Concord and Contra Costa County area.</p>
+
+            <h3>🏫 Specialized Schools & Programs</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Concord</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎒</div>
+                        <h4>ACE Contra Costa Campus (Anova)</h4>
+                    </div>
+                    <p>Only K-12 school in Contra Costa County specializing in education for children with Autism Spectrum Disorders.</p>
+                    <ul>
+                        <li>Anova Method of Education (AME) approach</li>
+                        <li>Comprehensive therapy services in classroom</li>
+                        <li>California Department of Education curriculum</li>
+                        <li>Highly trained teachers and clinicians</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://anovaeducation.org/" target="_blank">anovaeducation.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 687-9616</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>1140 Galaxy Way, Suite 100, Concord, CA 94520</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Concord</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🎓</div>
+                        <h4>Orion Academy</h4>
+                    </div>
+                    <p>First high school in California providing college-prep education specifically for students with autism spectrum disorder.</p>
+                    <ul>
+                        <li>Grades 8-12, college-prep curriculum</li>
+                        <li>UC approved course offerings</li>
+                        <li>Social skills and pragmatic language focus</li>
+                        <li>Small class sizes, individualized support</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.orionacademy.org/" target="_blank">orionacademy.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 377-0789</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>1868 Clayton Road, Concord, CA 94520</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Concord</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏫</div>
+                        <h4>Mount Diablo Unified School District</h4>
+                    </div>
+                    <p>Your local public school district serving Concord with special education programs and services.</p>
+                    <ul>
+                        <li>Special Day Classes (SDC) for autism</li>
+                        <li>Inclusion support programs</li>
+                        <li>Speech, OT, and behavioral services</li>
+                        <li>Transition programs for 18-22 year olds</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.mdusd.org/" target="_blank">mdusd.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 682-8000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🏢 Service Agencies & Support</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Contra Costa</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🤝</div>
+                        <h4>Regional Center of the East Bay</h4>
+                    </div>
+                    <p>Primary county resource for individuals with developmental disabilities including autism.</p>
+                    <ul>
+                        <li>Case management and service coordination</li>
+                        <li>Early intervention (0-3 years)</li>
+                        <li>School-age and adult services</li>
+                        <li>Respite care and family support</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.rceb.org/" target="_blank">rceb.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>Under 3: (510) 618-6195</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>Over 3: (510) 618-6122</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📍</span>
+                            <span>Concord Office: 1320 Willow Pass Rd #500, Concord, CA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Contra Costa</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">📚</div>
+                        <h4>Contra Costa SELPA</h4>
+                    </div>
+                    <p>Special Education Local Plan Area providing technical assistance and professional development.</p>
+                    <ul>
+                        <li>Educator training and workshops</li>
+                        <li>IEP consultation and support</li>
+                        <li>Assistive technology resources</li>
+                        <li>Autism-specific consultation services</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.cocosped.org/" target="_blank">cocosped.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(925) 942-3388</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Contra Costa</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🩺</div>
+                        <h4>BM Behavioral Center</h4>
+                    </div>
+                    <p>ABA therapy services in Contra Costa County for children with autism.</p>
+                    <ul>
+                        <li>Applied Behavior Analysis therapy</li>
+                        <li>Individualized treatment plans</li>
+                        <li>Registered Behavior Technicians</li>
+                        <li>Family participation in treatment</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://bmbehavioralcenter.com/contra-costa/" target="_blank">bmbehavioralcenter.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Bay Area</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🏥</div>
+                        <h4>UCSF Autism Center</h4>
+                    </div>
+                    <p>Comprehensive autism evaluation, treatment, and research center serving the Bay Area.</p>
+                    <ul>
+                        <li>Diagnostic evaluations</li>
+                        <li>Treatment and intervention programs</li>
+                        <li>Parent training and support</li>
+                        <li>Research opportunities</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://autism.ucsf.edu/" target="_blank">autism.ucsf.edu</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>(415) 476-5700</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>💙 Support Organizations</h3>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <span class="badge local">Contra Costa</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🌟</div>
+                        <h4>The Arc of Contra Costa</h4>
+                    </div>
+                    <p>Advocacy organization for individuals with intellectual and developmental disabilities.</p>
+                    <ul>
+                        <li>Family support and resources</li>
+                        <li>Advocacy and rights information</li>
+                        <li>Community programs</li>
+                        <li>Educational workshops</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.arcofc.org/" target="_blank">arcofc.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge local">Contra Costa</span>
+                    <div class="resource-header">
+                        <div class="resource-icon">🤲</div>
+                        <h4>Family Resource Centers</h4>
+                    </div>
+                    <p>County-operated centers providing family support and resources.</p>
+                    <ul>
+                        <li>Parent education and workshops</li>
+                        <li>Resource and referral services</li>
+                        <li>Family activities and events</li>
+                        <li>Connection to community services</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <a href="https://www.contracosta.ca.gov/1146/Family-Resource-Centers" target="_blank">contracosta.ca.gov/frc</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>📞 Important Local Contact Numbers</h3>
+                <p><strong>Crisis Support:</strong> Contra Costa Crisis Line: (800) 833-2900 (24/7)<br>
+                <strong>Regional Center Intake:</strong> Under 3: (510) 618-6195 | Over 3: (510) 618-6122<br>
+                <strong>SELPA:</strong> (925) 942-3388<br>
+                <strong>Behavioral Health:</strong> (925) 957-5140</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Autism Resources for K-12 Educators</strong></p>
+        <p>Serving Concord, CA and Contra Costa County | Created November 2025</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">This website provides general information and resources. Always verify current contact information and services. For questions or to suggest additional resources, contact your school district's special education department.</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
